@@ -1,3 +1,9 @@
+## [6.1.1](https://github.com/futamura/three-text-geometry/compare/6.1.0...6.1.1) (2026-12-11)
+
+### Bug Fixes
+
+* publish the corrected README and LICENSE to npm ([#272](https://github.com/futamura/three-text-geometry/issues/272)) ([20612d1](https://github.com/futamura/three-text-geometry/commit/20612d1da1d68cb39b7ce510f4a3594b42c83ad2))
+
 ## [6.1.0](https://github.com/futamura/three-text-geometry/compare/6.0.1...6.1.0) (2026-11-18)
 
 ### Features
