@@ -18,13 +18,13 @@
 <img src="https://raw.githubusercontent.com/futamura/three-text-geometry/main/README-assets/demo.gif" alt="demo.gif" style="width:1200px;"/>
 <p>The port of the JavaScript versions of <a href="https://github.com/Jam3/three-bmfont-text">three-bmfont-text</a>, <a href="https://github.com/Jam3/layout-bmfont-text">layout-bmfont-text</a>, <a href="https://github.com/Jam3/load-bmfont">load-bmfont</a>, and <a href="https://github.com/mattdesl/word-wrapper">word-wrapper</a> to Pure Typescript, this library enables fast text rendering with Three.js and bitmap font.<br/>
 The difference in rendering speed is noticeable when animations are enabled, and it runs 10x faster than canvas texture based text rendering.</p>
-<p><strong>v4.0</strong> introduces WebGPU support with TSL (Three Shading Language) based node materials that work with both <code>WebGLRenderer</code> and <code>WebGPURenderer</code>.</p>
+<p><strong>v6.0</strong> ships as ESM only. The TSL (Three Shading Language) based node materials introduced in v4.0 work with both <code>WebGLRenderer</code> and <code>WebGPURenderer</code>.</p>
 <h2 id="requirements" class="tsd-anchor-link">Requirements<a href="#requirements" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
 <li>Three.js 0.172.0 or later</li>
 <li>React 19 or later</li>
 <li>React Three Fiber 9 or later</li>
-<li>Node.js 22 or later</li>
+<li>Node.js 22 or later (22.12 or later is required to <code>require()</code> the package; <code>import</code> works on any Node 22)</li>
 </ul>
 <h2 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <h3 id="npm" class="tsd-anchor-link">NPM<a href="#npm" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
@@ -44,7 +44,7 @@ The difference in rendering speed is noticeable when animations are enabled, and
 </blockquote>
 <h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>For detailed information, read the <a href="https://futamura.github.io/three-text-geometry/">documentation</a> and check the <a href="https://github.com/futamura/three-text-geometry/tree/develop/demo">demo</a>.</p>
-<p><a href="https://futamura.github.io/three-text-geometry/classes/TextGeometry.html"><code>TextGeometry</code></a> supports word wrapping, text aligning, letter spacing, kerning. See <a href="#option-list">the list</a> for all available options.</p>
+<p><a href="https://futamura.github.io/three-text-geometry/classes/three-text-geometry.TextGeometry.html"><code>TextGeometry</code></a> supports word wrapping, text aligning, letter spacing, kerning. See <a href="#option-list">the list</a> for all available options.</p>
 <h3 id="react-three-fiber" class="tsd-anchor-link">React Three Fiber<a href="#react-three-fiber" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>three-text-geometry provides first-class support for <a href="https://github.com/pmndrs/react-three-fiber">React Three Fiber</a>.</p>
 <h4 id="setup" class="tsd-anchor-link">Setup<a href="#setup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
@@ -62,6 +62,44 @@ The difference in rendering speed is noticeable when animations are enabled, and
 <pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> </span><span class="hl-5">*</span><span class="hl-1"> </span><span class="hl-2">as</span><span class="hl-1"> </span><span class="hl-0">THREE</span><span class="hl-1"> </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three&#39;</span><br/><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">Canvas</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;@react-three/fiber&#39;</span><br/><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">TextAlign</span><span class="hl-1">, </span><span class="hl-0">useFont</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><br/><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-7">TextMesh</span><span class="hl-1">() {</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> { </span><span class="hl-6">font</span><span class="hl-1">, </span><span class="hl-6">texture</span><span class="hl-1">, </span><span class="hl-6">isLoading</span><span class="hl-1"> } = </span><span class="hl-7">useFont</span><span class="hl-1">(</span><br/><span class="hl-1">    </span><span class="hl-3">&#39;https://example.com/font.json&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-3">&#39;https://example.com/font.png&#39;</span><br/><span class="hl-1">  )</span><br/><br/><span class="hl-1">  </span><span class="hl-2">if</span><span class="hl-1"> (</span><span class="hl-0">isLoading</span><span class="hl-1"> || !</span><span class="hl-0">font</span><span class="hl-1"> || !</span><span class="hl-0">texture</span><span class="hl-1">) </span><span class="hl-2">return</span><span class="hl-1"> </span><span class="hl-5">null</span><br/><br/><span class="hl-1">  </span><span class="hl-2">return</span><span class="hl-1"> (</span><br/><span class="hl-1">    &lt;</span><span class="hl-0">mesh</span><span class="hl-1"> </span><span class="hl-0">rotation</span><span class="hl-1">={</span><span class="hl-0">[Math.</span><span class="hl-6">PI</span><span class="hl-0">, </span><span class="hl-8">0</span><span class="hl-0">, </span><span class="hl-8">0</span><span class="hl-0">]}&gt;</span><br/><span class="hl-0">      &lt;textGeometry args={[</span><span class="hl-3">&#39;Hello World&#39;</span><span class="hl-0">, { font, align: TextAlign.Left, width: </span><span class="hl-8">800</span><span class="hl-0">, flipY: texture.flipY }]} /&gt;</span><br/><span class="hl-0">      &lt;meshBasicMaterial map={texture} transparent side={THREE.DoubleSide} /&gt;</span><br/><span class="hl-0">    &lt;/mesh&gt;</span><br/><span class="hl-0">  )</span><br/><span class="hl-0">}</span><br/><br/><span class="hl-0">function App() {</span><br/><span class="hl-0">  return (</span><br/><span class="hl-0">    &lt;Canvas camera={{ fov:</span><span class="hl-1"> </span><span class="hl-8">45</span><span class="hl-1">, </span><span class="hl-0">position:</span><span class="hl-1"> [</span><span class="hl-8">0</span><span class="hl-1">, </span><span class="hl-8">0</span><span class="hl-1">, </span><span class="hl-8">500</span><span class="hl-1">] }}&gt;</span><br/><span class="hl-1">      &lt;</span><span class="hl-0">TextMesh</span><span class="hl-1"> /&gt;</span><br/><span class="hl-1">    &lt;/</span><span class="hl-0">Canvas</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  )</span><br/><span class="hl-1">}</span>
 </code><button type="button">Copy</button></pre>
 
+<p><code>useFont(fontUrl, textureUrl, onProgress?)</code> picks the parser from the font URL's extension (<code>.json</code>, <code>.xml</code>, <code>.bin</code>, and ASCII for <code>.fnt</code> or anything else) and returns:</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>font</code></td>
+<td><code>BMFont</code></td>
+<td>The parsed font, once loaded</td>
+</tr>
+<tr>
+<td><code>texture</code></td>
+<td><code>THREE.Texture</code></td>
+<td>The font texture, once loaded</td>
+</tr>
+<tr>
+<td><code>isLoading</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code> while either file is still loading</td>
+</tr>
+<tr>
+<td><code>fontError</code></td>
+<td><code>Error | null</code></td>
+<td>The error from the font download or parse, if any</td>
+</tr>
+<tr>
+<td><code>textureError</code></td>
+<td><code>Error | null</code></td>
+<td>The error from the texture download, if any</td>
+</tr>
+</tbody>
+</table>
+<p><code>onProgress(loaded, total, percent)</code> reports the combined download progress of both files, with <code>percent</code> running from 0 to 100.</p>
 <h4 id="type-definitions" class="tsd-anchor-link">Type definitions<a href="#type-definitions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <p>Importing <code>three-text-geometry</code> automatically augments R3F's <code>ThreeElements</code> interface, enabling type completions for <code>&lt;textGeometry&gt;</code> in TypeScript projects.</p>
 <pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><span class="hl-1"> </span><span class="hl-4">// Adds textGeometry to ThreeElements</span>
@@ -95,6 +133,14 @@ The difference in rendering speed is noticeable when animations are enabled, and
 <pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">MultiPageTextNodeMaterial</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry/tsl&#39;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">material</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">MultiPageTextNodeMaterial</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-0">textures:</span><span class="hl-1"> [</span><span class="hl-0">texture0</span><span class="hl-1">, </span><span class="hl-0">texture1</span><span class="hl-1">, </span><span class="hl-0">texture2</span><span class="hl-1">],</span><br/><span class="hl-1">  </span><span class="hl-0">color:</span><span class="hl-1"> </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-6">THREE</span><span class="hl-1">.</span><span class="hl-7">Color</span><span class="hl-1">(</span><span class="hl-8">0xffffff</span><span class="hl-1">),</span><br/><span class="hl-1">})</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">geometry</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">TextGeometry</span><span class="hl-1">(</span><span class="hl-3">&#39;Hello&#39;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-0">font</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-0">multipage:</span><span class="hl-1"> </span><span class="hl-5">true</span><span class="hl-1">,</span><br/><span class="hl-1">})</span>
 </code><button type="button">Copy</button></pre>
 
+<h3 id="migration-from-v5" class="tsd-anchor-link">Migration from v5<a href="#migration-from-v5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>v6 makes the package ESM only and normalizes <code>BMFontInfo.charset</code>.</p>
+<p><strong>ESM only.</strong> <code>dist-cjs/</code> is gone, <code>package.json</code> is <code>&quot;type&quot;: &quot;module&quot;</code>, and <code>exports</code> no longer carries a <code>require</code> condition. <code>require('three-text-geometry')</code> keeps working on Node 22.12 and later through <code>require(esm)</code>, but a CommonJS bundler or test runtime that cannot load ESM will now fail. This is the same wall three.js put in front of consumers when r186 made itself ESM-only.</p>
+<p><strong><code>BMFontInfo.charset</code> is <code>string[]</code> from every parser.</strong> It was <code>string | string[]</code>, so a caller had to branch on the source format: an ASCII <code>.fnt</code> gave <code>&quot;ANSI&quot;</code>, XML gave <code>['ANSI']</code>, binary gave <code>[]</code>, and JSON passed through whatever it held. All four are normalized now — an array is kept, a string is read as the comma-separated charset names the BMFont spec describes, and an absent value gives <code>[]</code>.</p>
+<pre><code class="TypeScript"><span class="hl-4">// v5</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">names</span><span class="hl-1"> = </span><span class="hl-0">Array</span><span class="hl-1">.</span><span class="hl-7">isArray</span><span class="hl-1">(</span><span class="hl-0">font</span><span class="hl-1">.</span><span class="hl-0">info</span><span class="hl-1">.</span><span class="hl-0">charset</span><span class="hl-1">) ? </span><span class="hl-0">font</span><span class="hl-1">.</span><span class="hl-0">info</span><span class="hl-1">.</span><span class="hl-0">charset</span><span class="hl-1"> : </span><span class="hl-0">font</span><span class="hl-1">.</span><span class="hl-0">info</span><span class="hl-1">.</span><span class="hl-0">charset</span><span class="hl-1">.</span><span class="hl-7">split</span><span class="hl-1">(</span><span class="hl-3">&#39;,&#39;</span><span class="hl-1">)</span><br/><span class="hl-4">// v6</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">names</span><span class="hl-1"> = </span><span class="hl-0">font</span><span class="hl-1">.</span><span class="hl-0">info</span><span class="hl-1">.</span><span class="hl-0">charset</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The JSON schema still accepts both shapes, because it validates the input rather than the parsed result.</p>
 <h3 id="migration-from-v4" class="tsd-anchor-link">Migration from v4<a href="#migration-from-v4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>v5 moves the node materials and their option types out of the root entry into <code>three-text-geometry/tsl</code>. Nothing else changed; update the import path:</p>
 <pre><code class="TypeScript"><span class="hl-4">// v4</span><br/><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">MSDFTextNodeMaterial</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-4">// v5</span><br/><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">MSDFTextNodeMaterial</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry/tsl&#39;</span>
@@ -137,23 +183,23 @@ The difference in rendering speed is noticeable when animations are enabled, and
 <h3 id="screen-coordinate-system-and-threejs-coordinate-system" class="tsd-anchor-link">Screen coordinate system and Three.js coordinate system<a href="#screen-coordinate-system-and-threejs-coordinate-system" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>TextGeometry places text based on the screen coordinate system.
 Therefore, when <a href="https://threejs.org/docs/#api/en/objects/Mesh"><code>THREE.Mesh</code></a> is added to the scene, the text will be placed inverted when viewed from the positive direction of the Z axis.
-To make the text visible from the positive z-axis, you need apply transformation.</p>
+To make the text visible from the positive z-axis, you need to apply a transformation.</p>
 <p><img src="https://raw.githubusercontent.com/futamura/three-text-geometry/main/README-assets/coord-conversion.webp" alt="coord-conversion.webp"></p>
-<h4 id="bmfontparser-interface-supports-json-xml-acii-and-binary-fromat" class="tsd-anchor-link">BMFontParser interface supports JSON, XML, ACII, and Binary fromat<a href="#bmfontparser-interface-supports-json-xml-acii-and-binary-fromat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<h4 id="parsers-for-the-json-xml-ascii-and-binary-formats" class="tsd-anchor-link">Parsers for the JSON, XML, ASCII and Binary formats<a href="#parsers-for-the-json-xml-ascii-and-binary-formats" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <p>Parse font data in JSON format</p>
-<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFontJsonParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontJsonParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` or `object` data JSON format */</span><span class="hl-1">)</span>
+<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFont</span><span class="hl-1">, </span><span class="hl-0">BMFontJsonParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontJsonParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` or `object` data JSON format */</span><span class="hl-1">)</span>
 </code><button type="button">Copy</button></pre>
 
 <p>Parse font data in XML format</p>
-<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFontXMLParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontXMLParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` data in XML format */</span><span class="hl-1">)</span>
+<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFont</span><span class="hl-1">, </span><span class="hl-0">BMFontXMLParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontXMLParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` data in XML format */</span><span class="hl-1">)</span>
 </code><button type="button">Copy</button></pre>
 
 <p>Parse font data in ASCII format</p>
-<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFontAsciiParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontAsciiParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` data in ASCII format */</span><span class="hl-1">)</span>
+<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFont</span><span class="hl-1">, </span><span class="hl-0">BMFontAsciiParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontAsciiParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `string` data in ASCII format */</span><span class="hl-1">)</span>
 </code><button type="button">Copy</button></pre>
 
 <p>Parse font data in Binary format</p>
-<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFontBinaryParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontBinaryParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `Uint8Array` (including a Node.js `Buffer`) or `ArrayBuffer` data in Binary format */</span><span class="hl-1">)</span>
+<pre><code class="TypeScript"><span class="hl-2">import</span><span class="hl-1"> { </span><span class="hl-0">BMFont</span><span class="hl-1">, </span><span class="hl-0">BMFontBinaryParser</span><span class="hl-1"> } </span><span class="hl-2">from</span><span class="hl-1"> </span><span class="hl-3">&#39;three-text-geometry&#39;</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">font</span><span class="hl-1">: </span><span class="hl-9">BMFont</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-7">BMFontBinaryParser</span><span class="hl-1">().</span><span class="hl-7">parse</span><span class="hl-1">(</span><span class="hl-4">/** `Uint8Array` (including a Node.js `Buffer`) or `ArrayBuffer` data in Binary format */</span><span class="hl-1">)</span>
 </code><button type="button">Copy</button></pre>
 
 <h3 id="the-value-list-of" class="tsd-anchor-link"><a name="option-list"></a>The value list of <code>TextGeometryOption</code><a href="#the-value-list-of" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
@@ -171,7 +217,7 @@ To make the text visible from the positive z-axis, you need apply transformation
 <tbody>
 <tr>
 <td><strong>font</strong></td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/interfaces/BMFont.html"><code>BMFont</code></a></td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/interfaces/three-text-geometry.BMFont.html"><code>BMFont</code></a></td>
 <td>The BMFont definition which holds chars, kernings, etc</td>
 <td style="text-align:center">undefined</td>
 <td style="text-align:center">✔</td>
@@ -179,22 +225,22 @@ To make the text visible from the positive z-axis, you need apply transformation
 <tr>
 <td><strong>width</strong></td>
 <td style="text-align:center"><code>number</code></td>
-<td>The desired width of the text box, causes word-wrapping and clipping in <a href="https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html"><code>WordWrapMode</code></a> mode. Leave as undefined to remove word-wrapping (default behaviour)</td>
+<td>The desired width of the text box, causes word-wrapping and clipping in <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html"><code>WordWrapMode</code></a> mode. Leave as undefined to remove word-wrapping (default behaviour)</td>
 <td style="text-align:center">undefined</td>
 <td style="text-align:center"></td>
 </tr>
 <tr>
 <td><strong>mode</strong></td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html"><code>WordWrapMode</code></a></td>
-<td>A mode for word-wrapper; can be <a href="https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html#Pre"><code>WordWrapMode.Pre</code></a> (maintain spacing), or <a href="https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html#NoWrap"><code>WordWrapMode.NoWrap</code></a> (collapse whitespace but only break on newline characters), otherwise assumes normal word-wrap behaviour (collapse whitespace, break at width or newlines)</td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html"><code>WordWrapMode</code></a></td>
+<td>A mode for word-wrapper; can be <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html#pre"><code>WordWrapMode.Pre</code></a> (maintain spacing), or <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html#nowrap"><code>WordWrapMode.NoWrap</code></a> (collapse whitespace but only break on newline characters), otherwise assumes normal word-wrap behaviour (collapse whitespace, break at width or newlines)</td>
 <td style="text-align:center">undefined</td>
 <td style="text-align:center"></td>
 </tr>
 <tr>
 <td><strong>align</strong></td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/TextAlign.html"><code>TextAlign</code></a></td>
-<td>This can be <a href="https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Left"><code>TextAlign.left</code></a>, <a href="https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Center"><code>TextAlign.center</code></a> or <a href="https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Right"><code>TextAlign.right</code></a></td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Left"><code>TextAlign.left</code></a></td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html"><code>TextAlign</code></a></td>
+<td>This can be <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#left"><code>TextAlign.Left</code></a>, <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#center"><code>TextAlign.Center</code></a> or <a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#right"><code>TextAlign.Right</code></a></td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#left"><code>TextAlign.Left</code></a></td>
 <td style="text-align:center"></td>
 </tr>
 <tr>
@@ -208,7 +254,7 @@ To make the text visible from the positive z-axis, you need apply transformation
 <td><strong>lineHeight</strong></td>
 <td style="text-align:center"><code>number</code></td>
 <td>The line height in pixels</td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/interfaces/BMFontCommon.html#lineHeight"><code>font.common.lineHeight</code></a></td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/interfaces/three-text-geometry.BMFontCommon.html#lineheight"><code>font.common.lineHeight</code></a></td>
 <td style="text-align:center"></td>
 </tr>
 <tr>
@@ -229,7 +275,7 @@ To make the text visible from the positive z-axis, you need apply transformation
 <td><strong>end</strong></td>
 <td style="text-align:center"><code>number</code></td>
 <td>The ending index (exclusive) into the text to layout</td>
-<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/classes/TextGeometry.html#constructor"><code>text.length</code></a></td>
+<td style="text-align:center"><a href="https://futamura.github.io/three-text-geometry/classes/three-text-geometry.TextGeometry.html#constructor"><code>text.length</code></a></td>
 <td style="text-align:center"></td>
 </tr>
 <tr>
@@ -267,7 +313,7 @@ To make the text visible from the positive z-axis, you need apply transformation
 </code><button>Copy</button></pre>
 
 <h2 id="copyright" class="tsd-anchor-link">Copyright<a href="#copyright" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Punycode is released under MIT license, which means you can modify it, redistribute it or use it however you like.</p>
+<p>three-text-geometry is released under the <a href="media/LICENSE">MIT License</a>.</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -308,13 +354,14 @@ To make the text visible from the positive z-axis, you need apply transformation
 <li><a href="#sdftextnodematerial"><span>SDF<wbr/>Text<wbr/>Node<wbr/>Material</span></a></li>
 <li><a href="#msdftextnodematerial"><span>MSDF<wbr/>Text<wbr/>Node<wbr/>Material</span></a></li>
 <li><a href="#multipagetextnodematerial"><span>Multi<wbr/>Page<wbr/>Text<wbr/>Node<wbr/>Material</span></a></li></ul></li>
+<li><a href="#migration-from-v5"><span>Migration from v5</span></a></li>
 <li><a href="#migration-from-v4"><span>Migration from v4</span></a></li>
 <li><a href="#migration-from-v3"><span>Migration from v3</span></a></li>
 <li><a href="#how-to-run-the-demo"><span>How to run the demo</span></a></li>
 <li><a href="#screen-coordinate-system-and-threejs-coordinate-system"><span>Screen coordinate system and <wbr/>Three.js coordinate system</span></a></li>
 <li>
 <ul>
-<li><a href="#bmfontparser-interface-supports-json-xml-acii-and-binary-fromat"><span>BM<wbr/>Font<wbr/>Parser interface supports <wbr/>JSON, <wbr/>XML, <wbr/>ACII, and <wbr/>Binary fromat</span></a></li></ul></li>
+<li><a href="#parsers-for-the-json-xml-ascii-and-binary-formats"><span>Parsers for the <wbr/>JSON, <wbr/>XML, <wbr/>ASCII and <wbr/>Binary formats</span></a></li></ul></li>
 <li><a href="#the-value-list-of"><span>The value list of </span></a></li></ul></li>
 <li><a href="#generate-bitmap-font"><span>Generate <wbr/>Bitmap <wbr/>Font</span></a></li>
 <li>

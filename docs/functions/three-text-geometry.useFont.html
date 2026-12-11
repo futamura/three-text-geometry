@@ -28,10 +28,10 @@
 <div class="tsd-comment tsd-typography"><p>The URL of the texture file.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">onProgress</span>: <a href="../interfaces/three-text-geometry.FontProgressCallback.html" class="tsd-signature-type tsd-kind-interface">FontProgressCallback</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></span>
-<div class="tsd-comment tsd-typography"><p>The function to call with the progress of the font file download.</p>
+<div class="tsd-comment tsd-typography"><p>The function to call with the combined download progress of the font and texture files, <code>percent</code> running from 0 to 100.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">font</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/three-text-geometry.BMFont.html" class="tsd-signature-type tsd-kind-interface">BMFont</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">fontError</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Error</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">isLoading</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">texture</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Texture</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">textureError</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Error</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></h4><ul>
-<li>The font data, texture, and loading state.</li>
+<li>The font data, texture, the error from each download, and the loading state.</li>
 </ul>
 <aside class="tsd-sources">
 <ul>

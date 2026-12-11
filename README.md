@@ -47,7 +47,7 @@ $ yarn add three-text-geometry three react @react-three/fiber
 
 For detailed information, read the [documentation](https://futamura.github.io/three-text-geometry/) and check the [demo](https://github.com/futamura/three-text-geometry/tree/develop/demo).
 
-[`TextGeometry`](https://futamura.github.io/three-text-geometry/classes/TextGeometry.html) supports word wrapping, text aligning, letter spacing, kerning. See [the list](#option-list) for all available options.
+[`TextGeometry`](https://futamura.github.io/three-text-geometry/classes/three-text-geometry.TextGeometry.html) supports word wrapping, text aligning, letter spacing, kerning. See [the list](#option-list) for all available options.
 
 ### React Three Fiber
 
@@ -107,6 +107,18 @@ function App() {
   )
 }
 ```
+
+`useFont(fontUrl, textureUrl, onProgress?)` picks the parser from the font URL's extension (`.json`, `.xml`, `.bin`, and ASCII for `.fnt` or anything else) and returns:
+
+| key | type | description |
+| --- | --- | --- |
+| `font` | `BMFont` | The parsed font, once loaded |
+| `texture` | `THREE.Texture` | The font texture, once loaded |
+| `isLoading` | `boolean` | `true` while either file is still loading |
+| `fontError` | `Error \| null` | The error from the font download or parse, if any |
+| `textureError` | `Error \| null` | The error from the texture download, if any |
+
+`onProgress(loaded, total, percent)` reports the combined download progress of both files, with `percent` running from 0 to 100.
 
 #### Type definitions
 
@@ -269,37 +281,37 @@ pnpm dev
 
 TextGeometry places text based on the screen coordinate system.
 Therefore, when [`THREE.Mesh`](https://threejs.org/docs/#api/en/objects/Mesh) is added to the scene, the text will be placed inverted when viewed from the positive direction of the Z axis.
-To make the text visible from the positive z-axis, you need apply transformation.
+To make the text visible from the positive z-axis, you need to apply a transformation.
 
 ![coord-conversion.webp](https://raw.githubusercontent.com/futamura/three-text-geometry/main/README-assets/coord-conversion.webp)
 
-#### BMFontParser interface supports JSON, XML, ACII, and Binary fromat
+#### Parsers for the JSON, XML, ASCII and Binary formats
 
 Parse font data in JSON format
 
 ```TypeScript
-import { BMFontJsonParser } from 'three-text-geometry'
+import { BMFont, BMFontJsonParser } from 'three-text-geometry'
 const font: BMFont = new BMFontJsonParser().parse(/** `string` or `object` data JSON format */)
 ```
 
 Parse font data in XML format
 
 ```TypeScript
-import { BMFontXMLParser } from 'three-text-geometry'
+import { BMFont, BMFontXMLParser } from 'three-text-geometry'
 const font: BMFont = new BMFontXMLParser().parse(/** `string` data in XML format */)
 ```
 
 Parse font data in ASCII format
 
 ```TypeScript
-import { BMFontAsciiParser } from 'three-text-geometry'
+import { BMFont, BMFontAsciiParser } from 'three-text-geometry'
 const font: BMFont = new BMFontAsciiParser().parse(/** `string` data in ASCII format */)
 ```
 
 Parse font data in Binary format
 
 ```TypeScript
-import { BMFontBinaryParser } from 'three-text-geometry'
+import { BMFont, BMFontBinaryParser } from 'three-text-geometry'
 const font: BMFont = new BMFontBinaryParser().parse(/** `Uint8Array` (including a Node.js `Buffer`) or `ArrayBuffer` data in Binary format */)
 ```
 
@@ -308,15 +320,15 @@ const font: BMFont = new BMFontBinaryParser().parse(/** `Uint8Array` (including 
 <!-- prettier-ignore-start -->
 | key | type | description | default | required |
 | ----------------- | :-----------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------: | :------: |
-| **font** | [`BMFont`](https://futamura.github.io/three-text-geometry/interfaces/BMFont.html) | The BMFont definition which holds chars, kernings, etc | undefined | ✔ |
-| **width** | `number` | The desired width of the text box, causes word-wrapping and clipping in [`WordWrapMode`](https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html) mode. Leave as undefined to remove word-wrapping (default behaviour) | undefined |  |
-| **mode** | [`WordWrapMode`](https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html) | A mode for word-wrapper; can be [`WordWrapMode.Pre`](https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html#Pre) (maintain spacing), or [`WordWrapMode.NoWrap`](https://futamura.github.io/three-text-geometry/enums/WordWrapMode.html#NoWrap) (collapse whitespace but only break on newline characters), otherwise assumes normal word-wrap behaviour (collapse whitespace, break at width or newlines) | undefined |  |
-| **align** | [`TextAlign`](https://futamura.github.io/three-text-geometry/enums/TextAlign.html) | This can be [`TextAlign.left`](https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Left), [`TextAlign.center`](https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Center) or [`TextAlign.right`](https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Right) | [`TextAlign.left`](https://futamura.github.io/three-text-geometry/enums/TextAlign.html#Left) |  |
+| **font** | [`BMFont`](https://futamura.github.io/three-text-geometry/interfaces/three-text-geometry.BMFont.html) | The BMFont definition which holds chars, kernings, etc | undefined | ✔ |
+| **width** | `number` | The desired width of the text box, causes word-wrapping and clipping in [`WordWrapMode`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html) mode. Leave as undefined to remove word-wrapping (default behaviour) | undefined |  |
+| **mode** | [`WordWrapMode`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html) | A mode for word-wrapper; can be [`WordWrapMode.Pre`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html#pre) (maintain spacing), or [`WordWrapMode.NoWrap`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.WordWrapMode.html#nowrap) (collapse whitespace but only break on newline characters), otherwise assumes normal word-wrap behaviour (collapse whitespace, break at width or newlines) | undefined |  |
+| **align** | [`TextAlign`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html) | This can be [`TextAlign.Left`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#left), [`TextAlign.Center`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#center) or [`TextAlign.Right`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#right) | [`TextAlign.Left`](https://futamura.github.io/three-text-geometry/enums/three-text-geometry.TextAlign.html#left) |  |
 | **letterSpacing** | `number` | The letter spacing in pixels | 0 |  |
-| **lineHeight** | `number` | The line height in pixels | [`font.common.lineHeight`](https://futamura.github.io/three-text-geometry/interfaces/BMFontCommon.html#lineHeight) |  |
+| **lineHeight** | `number` | The line height in pixels | [`font.common.lineHeight`](https://futamura.github.io/three-text-geometry/interfaces/three-text-geometry.BMFontCommon.html#lineheight) |  |
 | **tabSize** | `number` | The number of spaces to use in a single tab | 4 |  |
 | **start** | `number` | The starting index into the text to layout | 0 |  |
-| **end** | `number` | The ending index (exclusive) into the text to layout | [`text.length`](https://futamura.github.io/three-text-geometry/classes/TextGeometry.html#constructor) |  |
+| **end** | `number` | The ending index (exclusive) into the text to layout | [`text.length`](https://futamura.github.io/three-text-geometry/classes/three-text-geometry.TextGeometry.html#constructor) |  |
 | **flipY** | `boolean` | Whether the texture will be Y-flipped | true |  |
 | **multipage** | `boolean` | Whether to construct this geometry with an extra buffer containing page IDs. This is necessary for multi-texture fonts | false |  |
 <!-- prettier-ignore-end -->
@@ -353,4 +365,4 @@ $ msdf-bmfont \
 
 ## Copyright
 
-Punycode is released under MIT license, which means you can modify it, redistribute it or use it however you like.
+three-text-geometry is released under the [MIT License](LICENSE).

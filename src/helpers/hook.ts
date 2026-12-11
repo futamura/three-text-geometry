@@ -14,8 +14,8 @@ interface FontProgressCallback {
  *
  * @param {string} fontUrl - The URL of the font file.
  * @param {string} textureUrl - The URL of the texture file.
- * @param {FontProgressCallback} onProgress - The function to call with the progress of the font file download.
- * @returns { { font: BMFont; texture: Texture; isLoading: boolean } } - The font data, texture, and loading state.
+ * @param {FontProgressCallback} onProgress - The function to call with the combined download progress of the font and texture files, `percent` running from 0 to 100.
+ * @returns { { font: BMFont; texture: Texture; fontError: Error | null; textureError: Error | null; isLoading: boolean } } - The font data, texture, the error from each download, and the loading state.
  */
 const useFont = (fontUrl: string | null = null, textureUrl: string | null = null, onProgress: FontProgressCallback | null = null): { font: BMFont; texture: Texture; fontError: Error | null; textureError: Error | null; isLoading: boolean } => {
   /*********************************
