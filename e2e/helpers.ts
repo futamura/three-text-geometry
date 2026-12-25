@@ -104,7 +104,11 @@ export async function openScene(page: Page, route: string, serveFonts: boolean):
   // stats.js mounts a `position: fixed` panel and the demo's own nav is a MUI Paper. Both are white,
   // and together they were 3.44% of the frame — most of what the floor used to measure. Hiding them
   // leaves the floor at the axes helper alone, which is a stable 0.89% on every route.
-  await page.addStyleTag({ content: 'body * { visibility: hidden !important; } canvas { visibility: visible !important; }' });
+  //
+  // The canvas is transparent until the renderer has drawn its first frame, and the page behind it is
+  // white, so a reading taken before then came out as 100% lit: it ended the wait below at once and
+  // became the floor. A black page makes an unpainted canvas read as 0%.
+  await page.addStyleTag({ content: 'html, body { background: #000 !important; } body * { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await expect.poll(() => inkPercent(page), { timeout: WAIT }).toBeGreaterThan(0.5);
   return requested;
 }
