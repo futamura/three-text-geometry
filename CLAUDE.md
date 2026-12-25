@@ -169,7 +169,9 @@ Leave them. Deleting them would touch `src/` and the committed dist to make a nu
 - The geometry is **not** `findByType('TextGeometry')` — the test tree names it `bufferGeometry`. Assert through `renderer.scene.children[0].instance.geometry`
 - The R3F catalog is module state, so a test for the unregistered case (it rejects with `R3F: TextGeometry is not part of the THREE namespace!`) must run before anything in that file imports `helpers/fiber`
 
-`react-dom` is held at 19.2.8: `@react-three/fiber@9.7.0` declares `react-dom >=19 <19.3`, so 19.3.0 makes `pnpm install` report an unmet peer. Keep `@types/react-dom` on 19.2.x to match `@types/react`.
+`react` and `react-dom` cannot go past 19.3.x yet: `@react-three/fiber@9.8.2` declares both as
+`>=19 <19.4`, so 19.4.0 makes `pnpm install` report an unmet peer. Keep `@types/react` and
+`@types/react-dom` on the same minor.
 
 ### Checking a change in the demo
 
@@ -186,12 +188,15 @@ blocks a merge through the check branch protection already names.
 It opens all five routes twice each: once with the fonts withheld, which leaves only the axes
 helper on the canvas, and once with them served, polling until the lit share of the canvas beats
 that floor by 2x. The floor is measured per run rather than hardcoded because `OrbitControls
-autoRotate` keeps the camera moving. Three things to know:
+autoRotate` keeps the camera moving. Five things to know:
 
 - **Hide the overlays before measuring.** An element screenshot captures what is composited *over*
   the canvas, and `stats.js` and the demo's MUI nav are white. They were 3.44% of the frame against
   a 4.55% floor — most of what the floor was measuring. `openScene` hides everything but the canvas,
   which puts the floor at 0.89%.
+- **The page is painted black before measuring.** The canvas is transparent until the first frame, so
+  over the default white page it read as 100% lit. That race was always there and surfaced with
+  `@react-three/fiber` 9.8 and React 19.3, when all nine tests failed in CI with a floor of 100%.
 - **The four WebGPU flags go together.** `DemoPage` builds a `THREE.WebGPURenderer`, and the run
   exercises it rather than a fallback. `--enable-unsafe-webgpu` on its own is worse than useless: it
   hands out an adapter whose canvas reads back fully transparent, and the demo then reports `WebGPU
