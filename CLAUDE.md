@@ -169,7 +169,9 @@ Leave them. Deleting them would touch `src/` and the committed dist to make a nu
 - The geometry is **not** `findByType('TextGeometry')` — the test tree names it `bufferGeometry`. Assert through `renderer.scene.children[0].instance.geometry`
 - The R3F catalog is module state, so a test for the unregistered case (it rejects with `R3F: TextGeometry is not part of the THREE namespace!`) must run before anything in that file imports `helpers/fiber`
 
-`react-dom` is held at 19.2.8: `@react-three/fiber@9.7.0` declares `react-dom >=19 <19.3`, so 19.3.0 makes `pnpm install` report an unmet peer. Keep `@types/react-dom` on 19.2.x to match `@types/react`.
+`react` and `react-dom` cannot go past 19.3.x yet: `@react-three/fiber@9.8.2` declares both as
+`>=19 <19.4`, so 19.4.0 makes `pnpm install` report an unmet peer. Keep `@types/react` and
+`@types/react-dom` on the same minor.
 
 ### Checking a change in the demo
 
